@@ -3,9 +3,7 @@ select
     company     as supplier_company,
     city,
     state_province,
-    country_region,
+    country_region
 from {{source('raw', 'suppliers')
         }
-
-
 }
