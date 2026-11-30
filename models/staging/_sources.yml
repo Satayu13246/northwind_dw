@@ -5,5 +5,8 @@ sources:
     description: ข้อมูล Northwind ที่โหลดจาก CSV
     schema: raw
     tables:
+    - name: customer
     - name: suppliers
+    - name: employees
+    - name: shippers
       description: ผู้จำหน่ายสินค้า
