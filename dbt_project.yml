@@ -20,3 +20,4 @@ models:
     warehouse:
       +schema: warehouse        # ชั้นคลังข้อมูล: Star Schema
       +materialized: table
+

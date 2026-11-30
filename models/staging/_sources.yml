@@ -9,4 +9,6 @@ sources:
     - name: suppliers
     - name: employees
     - name: shippers
+    - name: products
+    - name: orders
       description: ผู้จำหน่ายสินค้า
