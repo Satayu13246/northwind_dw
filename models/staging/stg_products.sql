@@ -11,9 +11,6 @@ select distinct
     quantity_per_unit,
     cast(discontinued as boolean)                 as discontinued,
     minimum_reorder_quantity,
-    case
-        when category like 'Dairy%' then 'Dairy products'
-        else category
-    end                                           as category,
+    replace(category, '`dl_northwind`.`products`','Dairy products')   as category,
     attachments
 from {{ source('raw', 'products') }}         

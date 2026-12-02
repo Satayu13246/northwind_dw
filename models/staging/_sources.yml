@@ -11,4 +11,7 @@ sources:
     - name: shippers
     - name: products
     - name: orders
+    - name: order_details
+    - name: legacy_orders
+    - name: legacy_order_details
       description: ผู้จำหน่ายสินค้า
