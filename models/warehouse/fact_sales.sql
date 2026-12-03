@@ -15,7 +15,7 @@ select
     dc.customer_key, 
     de.employee_key, 
     dp.product_key, 
-    coalesce(ds.shipper_key, -1) as shipper_key,
+    coalesce(ds.shipper_key, 0) as shipper_key,
     od.source_system,
     od.order_id,
     od.quantity, 

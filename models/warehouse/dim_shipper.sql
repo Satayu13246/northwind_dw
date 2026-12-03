@@ -24,8 +24,8 @@ from {{ ref('stg_shippers') }}
 union all
 
 select
-    -1                          as shipper_key,
-    -1                          as shipper_id,
+    0                          as shipper_key,
+    0                          as shipper_id,
     'Unknown'                   as shipper_company,
     'Unknown'                   as last_name,
     'Unknown'                   as first_name,
