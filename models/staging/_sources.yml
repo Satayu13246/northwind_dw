@@ -6,6 +6,7 @@ sources:
     schema: raw
     tables:
     - name: customer
+      description: ผู้จำหน่ายสินค้า
     - name: suppliers
     - name: employees
     - name: shippers
@@ -14,4 +15,3 @@ sources:
     - name: order_details
     - name: legacy_orders
     - name: legacy_order_details
-      description: ผู้จำหน่ายสินค้า

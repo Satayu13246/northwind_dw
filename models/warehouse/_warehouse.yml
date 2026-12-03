@@ -28,4 +28,57 @@ models:
   - name: dim_date
     columns:
       - name: date_key
-        data_tests: [unique, not_null]                   
+        data_tests: [unique, not_null]
+
+
+  - name: dim_shipper
+    columns: 
+      - name: shipper_key
+        data_tests: [unique, not_null]
+
+
+  - name: fact_sales
+    columns:
+      - name: source_system
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [current, lagacy]
+
+      - name: order_date_key
+        data_tests:
+          - not null
+          - reletionships:
+              arguments: 
+                to: ref('dim_date.date_key')
+
+      - name: customer_key
+        data_tests:
+          - not null
+          - reletionships:
+              arguments: 
+                to: ref('dim_customer.customer_key')
+
+      - name: employee_key
+        data_tests:
+          - not null
+          - reletionships:
+              arguments: 
+                to: ref('dim_employee.employee_key')
+
+      - name: product_key
+        data_tests:
+          - not null
+          - reletionships:
+              arguments: 
+                to: ref('dim_product.product_key')
+
+      - name: shipper_key
+        data_tests:
+          - not null
+          - reletionships:
+              arguments: 
+                to: ref('dim_shipper.shipper_key')                    
+
+
+
