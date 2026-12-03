@@ -1,11 +1,11 @@
 with order_details as (
-    select 'new' as source_system, * from {{ ref('stg_order_details') }}
+    select 'current' as source_system, * from {{ ref('stg_order_details') }}
     union all 
     select 'legacy' as source_system, * from{{ref('stg_legacy_order_details')}}   
 ),
 
 orders as (
-    select 'new' as source_system, * from {{ ref('stg_orders') }}
+    select 'current' as source_system, * from {{ ref('stg_orders') }}
     union all 
     select 'legacy' as source_system, * from{{ref('stg_legacy_orders')}}
 )
@@ -15,7 +15,7 @@ select
     dc.customer_key, 
     de.employee_key, 
     dp.product_key, 
-    ds.shipper_key as shipper_key,
+    coalesce(ds.shipper_key, -1) as shipper_key,
     od.source_system,
     od.order_id,
     od.quantity, 
